@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>AT&B</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
@@ -33,7 +33,7 @@
     }
 
     .fade {
-      animation: fadeIn 1s ease;
+      animation: fadeIn 0.5s ease;
     }
 
     @keyframes fadeIn {
@@ -48,14 +48,19 @@
     }
   </style>
 </head>
+
 <body class="text-white">
 
   <!-- LOGIN POPUP -->
   <div id="loginPopup" class="hidden fixed inset-0 bg-black/80 backdrop-blur-lg z-50 flex items-center justify-center px-6">
-    <div class="bg-white/10 border border-white/10 p-8 rounded-3xl max-w-md w-full relative fade">
-      <button onclick="closeLogin()" class="absolute top-4 right-4 text-2xl text-gray-400 hover:text-white">×</button>
 
-      <h2 class="text-4xl font-bold text-center mb-3 bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent text-transparent">
+    <div class="bg-white/10 border border-white/10 p-8 rounded-3xl max-w-md w-full relative fade">
+
+      <button onclick="closeLogin()" class="absolute top-4 right-4 text-2xl text-gray-400 hover:text-white">
+        ×
+      </button>
+
+      <h2 class="text-4xl font-bold text-center mb-3 bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
         AT&B Login
       </h2>
 
@@ -63,13 +68,12 @@
         Sign in to continue your journey.
       </p>
 
-      <form
-        action="https://formsubmit.co/code11official01@gmail.com"
-        method="POST"
-        class="space-y-5"
-      >
-        <input type="hidden" name="_subject" value="New AT&B Login">
-        <input type="hidden" name="_captcha" value="false">
+      <!-- LOGIN FORM -->
+      <form action="https://api.web3forms.com/submit" method="POST" class="space-y-5">
+
+        <input type="hidden" name="access_key" value="aca93693-c627-4a8f-b4e8-d16e1d053b76">
+
+        <input type="hidden" name="subject" value="New AT&B Login">
 
         <input
           type="email"
@@ -93,18 +97,22 @@
         >
           Login
         </button>
+
       </form>
 
       <p class="text-center text-gray-400 mt-6 text-sm">
-        Admin Login:<br>
+        Demo Login:<br>
         code11official01@gmail.com / admin1234
       </p>
+
     </div>
   </div>
 
   <!-- NAVBAR -->
   <nav class="fixed top-0 left-0 w-full z-40 backdrop-blur-lg bg-black/40 border-b border-white/10">
+
     <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
+
       <h1 class="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
         AT&B
       </h1>
@@ -122,12 +130,16 @@
       >
         Get Started
       </button>
+
     </div>
+
   </nav>
 
   <!-- HERO -->
   <section id="home" class="min-h-screen flex flex-col justify-center items-center text-center px-6 relative overflow-hidden">
+
     <div class="absolute top-20 left-10 w-40 h-40 bg-cyan-500/20 rounded-full blur-3xl floating"></div>
+
     <div class="absolute bottom-20 right-10 w-52 h-52 bg-purple-500/20 rounded-full blur-3xl floating"></div>
 
     <h1 class="text-5xl md:text-7xl font-extrabold mb-6 relative z-10">
@@ -142,19 +154,30 @@
     </p>
 
     <div class="flex flex-col md:flex-row gap-4 relative z-10">
-      <button onclick="openLogin()" class="px-8 py-4 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:scale-105 transition glow">
+
+      <button
+        onclick="openLogin()"
+        class="px-8 py-4 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:scale-105 transition glow"
+      >
         Get Started
       </button>
 
-      <a href="#contact" class="px-8 py-4 rounded-full border border-white/20 hover:bg-white/10 transition">
+      <a
+        href="#contact"
+        class="px-8 py-4 rounded-full border border-white/20 hover:bg-white/10 transition"
+      >
         Contact Us
       </a>
+
     </div>
+
   </section>
 
   <!-- ABOUT -->
   <section id="about" class="py-24 px-6 bg-white/5">
+
     <div class="max-w-6xl mx-auto text-center">
+
       <h2 class="text-4xl font-bold mb-6">About AT&B</h2>
 
       <p class="text-gray-300 text-lg max-w-3xl mx-auto mb-14">
@@ -162,6 +185,7 @@
       </p>
 
       <div class="grid md:grid-cols-4 gap-6">
+
         <div class="bg-white/10 p-8 rounded-3xl hover:scale-105 transition">
           <h3 class="text-2xl font-semibold mb-3">Innovation</h3>
         </div>
@@ -177,16 +201,22 @@
         <div class="bg-white/10 p-8 rounded-3xl hover:scale-105 transition">
           <h3 class="text-2xl font-semibold mb-3">Growth</h3>
         </div>
+
       </div>
+
     </div>
+
   </section>
 
   <!-- SERVICES -->
   <section id="services" class="py-24 px-6">
+
     <div class="max-w-7xl mx-auto text-center">
+
       <h2 class="text-4xl font-bold mb-14">Our Services</h2>
 
       <div class="grid md:grid-cols-3 gap-8">
+
         <div class="bg-white/10 p-8 rounded-3xl hover:-translate-y-2 transition">
           <h3 class="text-2xl font-semibold mb-4">Web Development</h3>
         </div>
@@ -198,37 +228,50 @@
         <div class="bg-white/10 p-8 rounded-3xl hover:-translate-y-2 transition">
           <h3 class="text-2xl font-semibold mb-4">AI Integration</h3>
         </div>
+
       </div>
+
     </div>
+
   </section>
 
   <!-- LOCATION -->
   <section class="py-24 px-6 text-center">
+
     <h2 class="text-4xl font-bold mb-8">Our Location</h2>
 
     <div class="max-w-5xl mx-auto rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
+
       <iframe
         src="https://maps.google.com/maps?q=Kerala&t=&z=6&ie=UTF8&iwloc=&output=embed"
         class="w-full h-96"
       ></iframe>
+
     </div>
 
-    <p class="mt-6 text-gray-300 text-lg">Kerala, India</p>
+    <p class="mt-6 text-gray-300 text-lg">
+      Kerala, India
+    </p>
+
   </section>
 
   <!-- CONTACT -->
   <section id="contact" class="py-24 px-6 bg-white/5">
+
     <div class="max-w-4xl mx-auto text-center">
-      <h2 class="text-4xl font-bold mb-10">Contact Us</h2>
+
+      <h2 class="text-4xl font-bold mb-10">
+        Contact Us
+      </h2>
 
       <div class="bg-white/10 p-8 rounded-3xl">
-        <form
-          action="https://formsubmit.co/code11official01@gmail.com"
-          method="POST"
-          class="grid gap-6"
-        >
-          <input type="hidden" name="_subject" value="New AT&B Contact Message">
-          <input type="hidden" name="_captcha" value="false">
+
+        <!-- CONTACT FORM -->
+        <form action="https://api.web3forms.com/submit" method="POST" class="grid gap-6">
+
+          <input type="hidden" name="access_key" value="aca93693-c627-4a8f-b4e8-d16e1d053b76">
+
+          <input type="hidden" name="subject" value="New AT&B Contact Message">
 
           <input
             type="text"
@@ -260,15 +303,19 @@
           >
             Send Message
           </button>
+
         </form>
 
         <div class="mt-10 text-gray-300 space-y-2">
           <p>📞 +91 12345 67890</p>
-          <p>📧 contact@atbcompany.com</p>
+          <p>📧 code11official01@gmail.com</p>
           <p>📍 Kerala, India</p>
         </div>
+
       </div>
+
     </div>
+
   </section>
 
   <!-- FOOTER -->
@@ -277,13 +324,15 @@
   </footer>
 
   <script>
+
     function openLogin() {
-      document.getElementById('loginPopup').classList.remove('hidden');
+      document.getElementById("loginPopup").classList.remove("hidden");
     }
 
     function closeLogin() {
-      document.getElementById('loginPopup').classList.add('hidden');
+      document.getElementById("loginPopup").classList.add("hidden");
     }
+
   </script>
 
 </body>
