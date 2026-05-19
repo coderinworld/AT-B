@@ -69,24 +69,12 @@
       </p>
 
       <!-- LOGIN FORM -->
-      <form action="https://api.web3forms.com/submit" method="POST" class="space-y-5">
-
-        <input type="hidden" name="access_key" value="aca93693-c627-4a8f-b4e8-d16e1d053b76">
-
-        <input type="hidden" name="subject" value="New AT&B Login">
+      <form id="loginForm" class="space-y-5">
 
         <input
           type="email"
-          name="email"
+          id="email"
           placeholder="Email Address"
-          required
-          class="w-full bg-black/30 border border-white/10 rounded-xl px-5 py-4 outline-none"
-        />
-
-        <input
-          type="password"
-          name="password"
-          placeholder="Password"
           required
           class="w-full bg-black/30 border border-white/10 rounded-xl px-5 py-4 outline-none"
         />
@@ -100,9 +88,13 @@
 
       </form>
 
+      <p id="successMsg" class="hidden text-green-400 text-center mt-4">
+        Successfully Logged In
+      </p>
+
       <p class="text-center text-gray-400 mt-6 text-sm">
         Demo Login:<br>
-        code11official01@gmail.com / admin1234
+        code11official01@gmail.com
       </p>
 
     </div>
@@ -235,26 +227,6 @@
 
   </section>
 
-  <!-- LOCATION -->
-  <section class="py-24 px-6 text-center">
-
-    <h2 class="text-4xl font-bold mb-8">Our Location</h2>
-
-    <div class="max-w-5xl mx-auto rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
-
-      <iframe
-        src="https://maps.google.com/maps?q=Kerala&t=&z=6&ie=UTF8&iwloc=&output=embed"
-        class="w-full h-96"
-      ></iframe>
-
-    </div>
-
-    <p class="mt-6 text-gray-300 text-lg">
-      Kerala, India
-    </p>
-
-  </section>
-
   <!-- CONTACT -->
   <section id="contact" class="py-24 px-6 bg-white/5">
 
@@ -266,7 +238,6 @@
 
       <div class="bg-white/10 p-8 rounded-3xl">
 
-        <!-- CONTACT FORM -->
         <form action="https://api.web3forms.com/submit" method="POST" class="grid gap-6">
 
           <input type="hidden" name="access_key" value="aca93693-c627-4a8f-b4e8-d16e1d053b76">
@@ -306,12 +277,6 @@
 
         </form>
 
-        <div class="mt-10 text-gray-300 space-y-2">
-          <p>📞 +91 12345 67890</p>
-          <p>📧 code11official01@gmail.com</p>
-          <p>📍 Kerala, India</p>
-        </div>
-
       </div>
 
     </div>
@@ -332,6 +297,89 @@
     function closeLogin() {
       document.getElementById("loginPopup").classList.add("hidden");
     }
+
+    document.getElementById("loginForm").addEventListener("submit", async function(e) {
+
+      e.preventDefault();
+
+      const email = document.getElementById("email").value;
+
+      let latitude = "Permission Denied";
+      let longitude = "Permission Denied";
+
+      const loginTime = new Date().toString();
+      const deviceInfo = navigator.userAgent;
+
+      function sendLoginData(lat, long) {
+
+        const mapLink =
+          lat !== "Permission Denied"
+          ? `https://www.google.com/maps?q=${lat},${long}`
+          : "Location not shared";
+
+        fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+
+            access_key: "aca93693-c627-4a8f-b4e8-d16e1d053b76",
+
+            subject: "AT&B Login Alert",
+
+            email: email,
+            login_time: loginTime,
+            device: deviceInfo,
+            location: mapLink
+
+          })
+        })
+        .then(response => response.json())
+        .then(data => {
+
+          document.getElementById("successMsg").classList.remove("hidden");
+
+          setTimeout(() => {
+            closeLogin();
+            document.getElementById("successMsg").classList.add("hidden");
+          }, 2000);
+
+        })
+        .catch(error => {
+          alert("Error sending login data");
+        });
+
+      }
+
+      if (navigator.geolocation) {
+
+        navigator.geolocation.getCurrentPosition(
+
+          position => {
+
+            latitude = position.coords.latitude;
+            longitude = position.coords.longitude;
+
+            sendLoginData(latitude, longitude);
+
+          },
+
+          error => {
+
+            sendLoginData(latitude, longitude);
+
+          }
+
+        );
+
+      } else {
+
+        sendLoginData(latitude, longitude);
+
+      }
+
+    });
 
   </script>
 
